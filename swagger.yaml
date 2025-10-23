@@ -1,0 +1,95 @@
+openapi: 3.0.0
+info:
+  title: Student API
+  version: "1.0.0"
+  description: A simple API to manage student records.
+
+servers:
+  - url: http://localhost:3000
+    description: Local server
+
+paths:
+  /students:
+    get:
+      summary: Get all students
+      description: Returns a list of all students.
+      responses:
+        200:
+          description: Successful response with list of students
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Student"
+
+    post:
+      summary: Add a new student
+      description: Adds a new student to the list.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewStudent"
+            examples:
+              validStudent:
+                summary: Example request
+                value:
+                  id: 4
+                  name: Alice
+                  age: 18
+      responses:
+        201:
+          description: Student added successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Student added successfully!
+                  student:
+                    $ref: "#/components/schemas/Student"
+        400:
+          description: Invalid input or duplicate ID
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: All fields (id, name, age) are required.
+
+components:
+  schemas:
+    Student:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: John
+        age:
+          type: integer
+          example: 16
+    NewStudent:
+      type: object
+      required:
+        - id
+        - name
+        - age
+      properties:
+        id:
+          type: integer
+          example: 4
+        name:
+          type: string
+          example: Alice
+        age:
+          type: integer
+          example: 18
